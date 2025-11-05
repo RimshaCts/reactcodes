@@ -1,0 +1,210 @@
+/* --- Global Styles --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #1B3C53;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Main App Container --- */
+.app-container {
+  /* Increased max-width to cover more screen */
+  max-width: 1200px; /* Changed from 900px */
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.form-title {
+  text-align: center;
+  color: #1B3C53;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* --- Filter Section --- */
+.filter-container {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  /* Adjusted grid layout for better spacing and alignment */
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr; /* Distribute space: Location, Specialty, Search Button */
+  gap: 1.5rem;
+  align-items: flex-end; /* Aligns items to the bottom, useful for different input heights */
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-weight: 600;
+  color: #234C6A;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-row input[type="text"],
+.form-row select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1B3C53;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+.form-row input[type="text"]:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: #456882;
+  box-shadow: 0 0 0 3px rgba(69, 104, 130, 0.2);
+}
+
+.submit-row button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1B3C53; /* Text color changed to primary dark navy for better contrast */
+  background-color: #D2C1B6; /* Accent color for the button */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-row button:hover {
+  background-color: #c9b6a9; /* Slightly darker beige on hover */
+  transform: translateY(-2px);
+}
+
+/* --- Message / Status --- */
+.message {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #234C6A;
+  padding: 2rem;
+}
+
+/* --- Doctor List --- */
+.doctor-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* --- Doctor Card --- */
+.doctor-card {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.doctor-left {
+  flex-shrink: 0;
+}
+
+.doctor-img {
+  width: 120px;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-right {
+  flex-grow: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doctor-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1B3C53;
+  margin: 0 0 0.25rem 0;
+}
+
+.doctor-specialty {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #234C6A;
+  margin: 0 0 0.75rem 0;
+}
+
+.doctor-experience,
+.doctor-location,
+.doctor-degree {
+  font-size: 0.95rem;
+  color: #456882;
+  margin: 0.25rem 0;
+}
+
+.doctor-degree {
+  font-style: italic;
+  color: #555;
+}
+
+.doctor-actions {
+  margin-top: 1rem;
+  text-align: right;
+}
+
+.book-btn {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1B3C53;
+  background-color: #D2C1B6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.book-btn:hover {
+  background-color: #c9b6a9;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .filter-container {
+    grid-template-columns: 1fr; /* Stacks items vertically on smaller screens */
+    gap: 1rem;
+  }
+
+  .doctor-card {
+    flex-direction: column;
+  }
+
+  .doctor-img {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .doctor-actions {
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  .book-btn {
+    width: 100%;
+    padding: 0.8rem;
+  }
+}
